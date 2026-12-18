@@ -28,6 +28,7 @@ header{text-align:center}
 .card{background:var(--graf);border-radius:16px;padding:24px 20px;margin-top:8px;border:1px solid #3a3540}
 .card h2{font-stretch:112%;font-weight:800;font-size:26px;line-height:1.1;letter-spacing:-.01em}
 .card h2 span{color:var(--tally)}
+br.d{display:none}
 .card p{color:#d9d3dc;margin-top:10px;font-size:15px}
 .card ul{margin:14px 0 4px;padding-left:20px;color:#d9d3dc;font-size:15px}
 .card li{margin:4px 0}
@@ -43,16 +44,17 @@ button{font:inherit;cursor:pointer;border:0}
 footer{text-align:center;margin-top:40px;color:var(--cabo);font-size:13px}
 footer svg{width:34px;height:24px;display:block;margin:0 auto 8px}
 @media (min-width:900px){
-main{max-width:1080px;min-height:100vh;padding:64px 48px;display:grid;grid-template-columns:1fr 460px;grid-template-areas:"head card" "links card" "foot card";grid-template-rows:auto auto 1fr;column-gap:72px;align-content:center}
+main{max-width:1160px;min-height:100vh;padding:64px 48px;display:grid;grid-template-columns:1fr 520px;grid-template-areas:"head card" "links card";grid-template-rows:auto 1fr;column-gap:56px;align-content:center}
 header{grid-area:head;text-align:left;align-self:end}
 .avatar{width:144px;height:144px}
 .wm{width:300px;margin:26px 0 14px}
 .bio{font-size:20px;line-height:1.5}
-.links{grid-area:links;margin:32px 0 0;max-width:380px}
+.links{grid-area:links;margin:32px 0 0;max-width:380px;align-self:start}
 .links .btn.main{display:none}
 .links .btn{justify-content:flex-start}
 .card{grid-area:card;align-self:center;margin-top:0;padding:36px 32px}
-.card h2{font-size:32px}
+.card h2{font-size:30px;white-space:nowrap}
+br.d{display:inline}
 footer{grid-area:foot;text-align:left;margin-top:40px;align-self:start}
 footer svg{margin:0 0 8px}
 }
@@ -74,7 +76,7 @@ footer svg{margin:0 0 8px}
 </nav>
 
 <section class="card" id="briefing">
-<h2>Modelo de briefing para <span>evento corporativo</span></h2>
+<h2>Modelo de briefing <br class="d">para <span>evento corporativo</span></h2>
 <p>As perguntas que eu faço ao cliente antes de filmar qualquer evento. É o mesmo roteiro que a gente usa na Giro, em PDF editável.</p>
 <ul>
 <li>O que perguntar na reunião com o cliente</li>
@@ -104,10 +106,6 @@ footer svg{margin:0 0 8px}
 </div>
 </section>
 
-<footer>
-<svg viewBox="36 35 155 106" aria-hidden="true"><use href="#sym"/></svg>
-Eli Filho · elifilho.com.br
-</footer>
 </main>
 <script>
 const SCRIPT_URL="https://script.google.com/macros/s/AKfycbxX9J1Mn9pyQRFkKTj20c2kEzN_GhG_IyNP35-jGrTs_fZpGzbbvAq9SK-aNv0_lDhZ/exec";
