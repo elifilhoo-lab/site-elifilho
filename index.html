@@ -37,7 +37,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--t);outline-offset:4
 .hero:after{content:"";position:absolute;inset:auto 0 0;height:52%;background:linear-gradient(transparent,#0E0C10d9 50%,var(--p) 94%);z-index:-1}
 .wm{width:168px;height:26px}
 .hero .wm{position:absolute;left:var(--m);top:30px}
-.eli{position:absolute;z-index:-1;max-width:none}
+.eli{position:absolute;z-index:-1;max-width:none;-webkit-mask-image:linear-gradient(#000 66%,transparent 96%);mask-image:linear-gradient(#000 66%,transparent 96%)}
 h1{color:#fff;letter-spacing:-.045em;line-height:1.02;text-shadow:0 6px 50px #0e0c10cc}
 h1 span{display:block;white-space:nowrap}h1 em{font-style:normal;color:var(--v)}
 .sub{font-size:clamp(18px,1.35vw,20px)}
@@ -111,8 +111,9 @@ footer .wm{width:138px;height:21px}
 h2{font-size:clamp(33px,3.5vw,52px)}
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) clamp(370px,33vw,460px);gap:clamp(28px,4vw,64px);min-height:max(800px,min(100svh,960px))}
 .eli{height:min(78%,730px);width:auto;left:calc(max(0px,50vw - 720px) + var(--m) + min(27vw,390px));translate:-50% 0;top:7%}
-.tx{align-self:end;padding-bottom:56px}
-h1{font-size:min(4.15vw,62px)}.mq{display:none}
+.tx{align-self:end;padding-bottom:56px;container-type:inline-size}
+/* o título mede a própria coluna: nunca passa para baixo do crachá */
+h1{font-size:3.3vw;font-size:min(7.2cqw,62px)}.mq{display:none}
 .sub{margin-top:22px}
 .tx .btn{display:none}
 .cc{align-self:start;padding-bottom:40px}.ft{height:74px}
@@ -124,14 +125,20 @@ h1{font-size:min(4.15vw,62px)}.mq{display:none}
 .eu img{width:min(40vw,540px);height:min(44vw,600px);margin:0 auto}
 footer .w{grid-template-columns:1fr auto 1fr;align-items:center}.rs{justify-self:end}
 }
-@media(min-width:900px) and (max-width:1199px){.qt{grid-template-columns:1fr 1fr}.qt li{padding-bottom:16px}}
+@media(min-width:900px) and (max-width:1199px){h1{font-size:3.8vw;font-size:min(9.5cqw,62px)}.mq{display:inline}.qt{grid-template-columns:1fr 1fr}.qt li{padding-bottom:16px}}
+/* notebook ou janela baixa: título e formulário cabem sem rolar */
+@media(min-width:900px) and (max-height:799px){
+.hero .w{min-height:0}.hero .wm{top:24px}
+.tx{align-self:start;margin-top:max(330px,calc(100svh - 270px));padding-bottom:30px}.eli{height:max(430px,calc(100svh - 150px))}.sub{margin-top:14px}
+.ft{height:36px}.card{padding-bottom:18px}.card:before{margin-bottom:12px}form{gap:8px;margin-top:12px}input,select{height:44px}.card .btn{min-height:54px}
+}
 @media(max-width:899px){
 .hero:before{background:radial-gradient(90% 32% at 50% 17%,#b32026 0,#5a1217 42%,#23090d 72%,transparent 100%)}
 .fx{width:54vw;height:70%}.hero:after{height:auto;top:62vw;background:linear-gradient(transparent,#0E0C10d0 34vw,var(--p) 62vw)}
 .hero .wm{top:22px;width:140px;height:22px}
 .eli{width:min(112vw,640px);left:50%;translate:-50% 0;top:58px}
 .tx{padding-top:min(86vw,500px)}
-h1{font-size:min(calc((100vw - 40px)*.098),64px)}.btn{padding-left:14px;padding-right:14px;font-size:clamp(16px,4.9vw,19px)}
+h1{font-size:min(calc((100vw - 2*var(--m))*.096),60px)}.btn{padding-left:14px;padding-right:14px;font-size:clamp(16px,4.9vw,19px)}
 .sub{margin-top:18px}
 .tx .btn{width:100%;margin-top:24px}
 .cc{max-width:520px;margin:0 auto}.ft{height:84px;margin-top:22px;-webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%)}
